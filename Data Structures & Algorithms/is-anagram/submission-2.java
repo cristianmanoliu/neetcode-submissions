@@ -1,0 +1,19 @@
+class Solution {
+    public boolean isAnagram(String s, String t) {
+ if(s.length() != t.length()) {
+      return false;
+    }
+    List<Character> leftChars = new ArrayList<>();
+    for (int i = 0; i < s.length(); i++) {
+      leftChars.add(s.charAt(i));
+    }
+    List<Character> rightChars = new ArrayList<>();
+    for (int j = 0; j < t.length(); j++) {
+      rightChars.add(t.charAt(j));
+    }
+    leftChars.sort(Character::compareTo);
+    rightChars.sort(Character::compareTo);
+
+    return leftChars.equals(rightChars);
+    }
+}
